@@ -1,0 +1,217 @@
+
+Assignment-2
+
+# AI Document Search System
+
+##  Project Overview
+
+This project is an AI-powered Document Search System built using:
+
+- Backend: Django REST Framework
+- Frontend: Streamlit
+- Database: SQLite
+- Data Source: JSON file (documents.json)
+
+The system supports:
+- Keyword-based search
+- Simple semantic search
+- Clean AI-style dark UI
+
+---
+
+
+##  Setup Instructions
+
+### 1️ Create Virtual Environment
+
+
+python -m venv venv
+venv\Scripts\activate
+`
+
+---
+
+### 2️ Install Dependencies
+
+
+pip install django djangorestframework streamlit requests
+
+
+---
+
+### 3️ Run Migrations
+
+Go to backend folder:
+
+
+cd backend
+python manage.py makemigrations
+python manage.py migrate
+
+
+---
+
+### 4️ Load Documents from JSON
+
+Run Django shell:
+
+
+python manage.py shell
+
+
+Then execute:
+
+
+from searchapp.services.load_data import load_documents
+load_documents()
+exit()
+
+
+You should see:
+
+
+Documents loaded successfully!
+
+
+---
+
+### 5️⃣ Start Backend Server
+
+
+python manage.py runserver
+
+
+Backend runs at:
+
+
+http://127.0.0.1:8000
+
+
+---
+
+### 6️ Start Frontend (Streamlit)
+
+Open new terminal.
+
+Go to frontend folder:
+
+
+cd frontend
+streamlit run app.py
+
+
+Frontend runs at:
+
+
+http://localhost:8501
+
+
+---
+
+##  How to Use the System
+
+###  Input
+
+User enters a query in the search box.
+
+Examples:
+
+* machine learning
+* NLP
+* REST API
+* how do computers understand language
+
+---
+
+###  Output
+
+The system returns matching documents from the database.
+
+Example Output:
+
+Title: Machine Learning
+Content: Machine learning allows systems to learn from data.
+
+---
+
+##  Search Types
+
+### 1️ Keyword Search
+
+* Matches exact words from the document.
+* Example:
+
+  * Input: machine
+  * Output: Machine Learning document
+
+---
+
+### 2️ Semantic Search
+
+* Matches meaning (basic implementation).
+* Example:
+
+  * Input: understand language
+  * Output: Natural Language Processing document
+
+---
+
+##  Data Source
+
+Documents are stored in:
+
+
+searchapp/data/documents.json
+
+
+They are loaded into the database using `load_data.py`.
+
+---
+
+##  Testing the API Directly
+
+Keyword Search:
+
+
+http://127.0.0.1:8000/api/keyword-search/?q=machine
+
+
+Semantic Search:
+
+
+http://127.0.0.1:8000/api/semantic-search/?q=language
+
+
+Both return JSON responses.
+
+---
+
+##  Final Output
+
+The frontend displays results in a clean AI-style dark theme interface.
+
+Users can:
+
+* Select search type
+* Enter query
+* View matching documents
+
+---
+
+##  Future Improvements
+
+* Real semantic search using embeddings
+* PostgreSQL + pgvector integration
+* Groq AI summary generation
+* Authentication system
+* Deployment to cloud
+
+---
+
+##  Author
+
+Talha Syed
+Assignment - AI Document Search System
+
+
+

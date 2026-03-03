@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Machine Learning",
+    "content": "Machine learning allows systems to learn from data."
+  },
+  {
+    "title": "Natural Language Processing",
+    "content": "NLP enables computers to understand human language."
+  },
+  {
+    "title": "REST API",
+    "content": "REST APIs use HTTP methods like GET and POST."
+  },
+  {
+    "title": "Vector Database",
+    "content": "Vector databases store embeddings for similarity search."
+  }
+]
