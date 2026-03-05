@@ -1,33 +1,56 @@
 import streamlit as st
 import requests
 
-st.title("🔍 AI Document Search")
+API_URL = "http://127.0.0.1:8000/api/search/"
 
-search_type = st.radio(
-    "Search Type",
-    ["Keyword Search", "Semantic Search"]
+st.set_page_config(
+    page_title="Semantic Search",
+    page_icon="🔎",
+    layout="wide"
 )
 
-query = st.text_input("Enter your query")
+st.title("🔎 AI Semantic Search System")
+
+st.write("Search documents using embeddings and vector database")
+
+query = st.text_input("Enter your search query")
 
 if st.button("Search"):
 
-    if search_type == "Keyword Search":
-        url = "http://127.0.0.1:8000/api/keyword-search/"
+    if query:
+
+        with st.spinner("Searching..."):
+
+            try:
+
+                response = requests.get(
+                    API_URL,
+                    params={"query": query}
+                )
+
+                results = response.json()
+
+                if len(results) == 0:
+                    st.warning("No results found")
+
+                else:
+
+                    st.success(f"{len(results)} results found")
+
+                    for result in results:
+
+                        st.markdown("---")
+
+                        st.subheader(result["title"])
+
+                        st.write(result["content"])
+
+                        st.caption(f"Similarity Score: {result['score']}")
+
+            except Exception as e:
+
+                st.error(f"Error connecting to API: {e}")
+
     else:
-        url = "http://127.0.0.1:8000/api/semantic-search/"
 
-    response = requests.get(url, params={"q": query})
-
-    if response.status_code == 200:
-        results = response.json()
-
-        if len(results) == 0:
-            st.info("No results found")
-        else:
-            for doc in results:
-                st.subheader(doc["title"])
-                st.write(doc["content"])
-                st.divider()
-    else:
-        st.error("Backend error")
+        st.warning("Please enter a query")

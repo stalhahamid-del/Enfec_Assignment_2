@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 import os
 from dotenv import load_dotenv
 load_dotenv()
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -39,7 +40,9 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'django.contrib.staticfiles',"rest_framework",
+    'django.contrib.staticfiles',
+    "rest_framework",
+    "pgvector.django",
     "searchapp",
 ]
 INSTALLED_APPS += ["corsheaders"]
